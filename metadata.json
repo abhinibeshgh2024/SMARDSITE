@@ -1,0 +1,6 @@
+{
+  "name": "Smart Card Studio",
+  "description": "A premium web application for designing, customizing, and bulk ordering NFC and QR smart business cards with tiered pricing and a seamless checkout experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
