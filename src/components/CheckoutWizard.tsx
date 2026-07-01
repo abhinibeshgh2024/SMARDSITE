@@ -9,7 +9,7 @@ import {
   CreditCard, Loader2, Calendar, Printer, FileText, Check, AlertCircle, BookmarkCheck
 } from 'lucide-react';
 import { CardCustomization, CustomerDetails, CardOrder } from '../types';
-import { calculateUnitPrice, PREMIUM_MATERIALS } from '../data/templates';
+import { calculateUnitPrice, PREMIUM_MATERIALS, getTechnologyBasePrice } from '../data/templates';
 
 interface CheckoutWizardProps {
   customization: CardCustomization;
@@ -39,15 +39,15 @@ export const CheckoutWizard: React.FC<CheckoutWizardProps> = ({ customization, q
 
   // Math variables
   const materialObj = PREMIUM_MATERIALS.find(m => m.id === customization.material) || PREMIUM_MATERIALS[0];
-  const unitPrice = calculateUnitPrice(quantity, materialObj.costAdder);
+  const unitPrice = calculateUnitPrice(quantity, materialObj.costAdder, customization.technology);
   const subtotal = unitPrice * quantity;
   
   // Calculate discount (relative to base price of single card)
-  const baseSinglePrice = 25.00 + materialObj.costAdder;
+  const baseSinglePrice = getTechnologyBasePrice(customization.technology) + materialObj.costAdder;
   const rawSubtotal = baseSinglePrice * quantity;
   const discount = Math.max(0, rawSubtotal - subtotal);
   
-  const shipping = quantity >= 21 ? 0 : 9.99; // Free shipping for volume >= 21
+  const shipping = subtotal >= 5000 ? 0 : 150.00; // Free shipping for volume >= 5000 INR
   const tax = subtotal * 0.05; // 5% flat tax rate
   const total = subtotal + shipping + tax;
 
@@ -172,8 +172,8 @@ Status: PENDING ADMIN INVOICING`;
       existingOrders.unshift(generatedOrder);
       localStorage.setItem('smart_card_orders', JSON.stringify(existingOrders));
 
-      // Trigger standard API notification or mail simulation console log
-      console.log(`%c[Mailing Engine] Dispatched structured payload successfully to nexpploro@gmail.com!`, "color: #10b981; font-weight: bold;");
+      // Trigger standard API notification or Admin database registration simulation
+      console.log(`%c[Admin Engine] Dispatched structured payload successfully to internal Admin Database!`, "color: #10b981; font-weight: bold;");
       console.log(generateOrderText(orderNo, dateStr));
 
       setIsSubmitting(false);
@@ -265,7 +265,7 @@ Status: PENDING ADMIN INVOICING`;
                   type="tel"
                   value={customer.phone}
                   onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                  placeholder="e.g. +91 91425 43191"
+                  placeholder="e.g. +91 98765 43210"
                   className={`w-full text-xs px-3.5 py-2.5 rounded-lg border bg-zinc-50 focus:bg-white focus:outline-none transition-all ${
                     formErrors.phone ? 'border-red-500 focus:border-red-500' : 'border-zinc-200 focus:border-blue-500'
                   }`}
@@ -429,8 +429,8 @@ Status: PENDING ADMIN INVOICING`;
             <div className="flex items-start space-x-2.5 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-blue-800 text-[11px] leading-relaxed">
               <AlertCircle className="w-4.5 h-4.5 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold block mb-0.5">Secure Transaction Processing:</span>
-                No financial payment is captured on this webpage. Submitting sends your fully formatted templates to <strong className="underline">nexpploro@gmail.com</strong>. Complete the final layout confirmation directly over WhatsApp in the next step.
+                <span className="font-bold block mb-0.5">Secure Order Registration:</span>
+                No financial payment is captured on this webpage. Submitting registers your fully formatted templates directly into the Smart Card Studio Admin Portal for instant layout confirmation.
               </div>
             </div>
 
@@ -456,12 +456,12 @@ Status: PENDING ADMIN INVOICING`;
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Mailing Invoice...</span>
+                    <span>Submitting to Admin...</span>
                   </>
                 ) : (
                   <>
                     <Check className="w-4 h-4" />
-                    <span>Confirm Order & Mail Info</span>
+                    <span>Confirm & Submit to Admin Portal</span>
                   </>
                 )}
               </button>
@@ -480,32 +480,12 @@ Status: PENDING ADMIN INVOICING`;
               <CheckCircle className="w-9 h-9" />
             </div>
             <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
-              Email Sent Successfully!
+              Order Registered Successfully!
             </span>
             <h2 className="text-2xl font-extrabold text-zinc-950 tracking-tight">Thank You For Your Order!</h2>
             <p className="text-xs text-zinc-500 max-w-sm mx-auto">
-              Your template arranged order info has been formatted and emailed to <strong className="text-zinc-800">nexpploro@gmail.com</strong>.
+              Your template arranged order info has been logged and synchronized with the Smart Card Studio Admin Portal.
             </p>
-          </div>
-
-          {/* Action Callouts */}
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left space-y-3" id="whatsapp-dispatch-callout">
-            <div className="flex items-center space-x-2 text-amber-900">
-              <Phone className="w-4 h-4 text-amber-600" />
-              <span className="text-xs font-bold uppercase tracking-wider">Finalize via WhatsApp (Required)</span>
-            </div>
-            <p className="text-[11px] text-amber-800 leading-relaxed">
-              Your order is logged as <strong>{submittedOrder.orderNumber}</strong>. Please click the button below to automatically send the copy of your smart card template specifications to our design lead at <strong>9142543191</strong>.
-            </p>
-            <button
-              type="button"
-              onClick={handleWhatsAppDispatch}
-              className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold text-xs uppercase tracking-widest py-3 px-4 rounded-xl flex items-center justify-center space-x-2 shadow-md shadow-emerald-600/10 transition-all cursor-pointer"
-              id="btn-whatsapp-dispatch"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Send Specifications to WhatsApp</span>
-            </button>
           </div>
 
           {/* Dynamic Printable Receipt Box */}

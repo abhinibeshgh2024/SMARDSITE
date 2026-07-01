@@ -133,7 +133,7 @@ export const OFFLINE_FAQS: FAQItem[] = [
     category: 'shipping',
     question: 'Do you support international shipping outside India?',
     keywords: ['international', 'outside india', 'global shipping', 'usa', 'europe', 'dubai', 'worldwide', 'export'],
-    answer: 'Yes! We ship globally to over 80 countries via DHL Express and FedEx International. Shipping costs and custom clearance are calculated based on destination country and volume. For international inquiries, please contact our dispatch desk at **nexpploro@gmail.com** or WhatsApp **+91 91425 43191**.',
+    answer: 'Yes! We ship globally to over 80 countries via DHL Express and FedEx International. Shipping costs and custom clearance are calculated based on destination country and volume. For international inquiries, please log your custom order design specs directly into our workspace order board or access the secure Administrator portal.',
   },
 
   // 5. Customization & Brand Printing
@@ -180,7 +180,7 @@ export const OFFLINE_FAQS: FAQItem[] = [
     category: 'troubleshooting',
     question: 'How do I contact customer support directly?',
     keywords: ['contact number', 'phone support', 'email support', 'help desk', 'reach you', 'whatsapp support', 'address'],
-    answer: 'We are active 24/7! You can reach our support and logistics desk directly through:\n- **WhatsApp chat / Call**: +91 91425 43191 (Direct order fulfillment)\n- **Email Dispatch**: nexpploro@gmail.com\n\nAll physical orders are drafted in our interactive studio, compiled into specifications, and dispatched for direct premium production from our central logistics hub.',
+    answer: 'We are active 24/7! Our support and logistics pipeline is managed entirely through the Smart Card Studio Admin Portal. Once you submit your order specifications, they are logged directly to our admin records for immediate layout confirmation, manual verification, and dispatch queueing. No external phone calls or manual email routing are required.',
   }
 ];
 

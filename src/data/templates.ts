@@ -146,15 +146,41 @@ export const PREMIUM_MATERIALS: { id: CardMaterial; name: string; description: s
   }
 ];
 
+export function getTechnologyBasePrice(technology: 'nfc' | 'qr' | 'both'): number {
+  if (technology === 'qr') return 90.00;
+  if (technology === 'nfc') return 320.00;
+  return 700.00; // both
+}
+
+export function getTierMultiplier(quantity: number): number {
+  if (quantity >= 101) return 0.55;  // 45% discount
+  if (quantity >= 51) return 0.65;   // 35% discount
+  if (quantity >= 21) return 0.75;   // 25% discount
+  if (quantity >= 6) return 0.85;    // 15% discount
+  return 1.0;                        // Standard
+}
+
 export const TIERED_PRICING = [
-  { minQty: 1, maxQty: 5, pricePerCard: 1999.00, label: 'Standard Tier' },
-  { minQty: 6, maxQty: 20, pricePerCard: 1599.00, label: 'Professional Discount' },
-  { minQty: 21, maxQty: 50, pricePerCard: 1299.00, label: 'Corporate Tier' },
-  { minQty: 51, maxQty: 100, pricePerCard: 1099.00, label: 'Enterprise Discount' },
-  { minQty: 101, maxQty: 9999, pricePerCard: 899.00, label: 'Mega-Bulk Wholesale' }
+  { minQty: 1, maxQty: 5, pricePerCard: 700.00, label: 'Standard Tier' },
+  { minQty: 6, maxQty: 20, pricePerCard: 595.00, label: 'Professional Discount' },
+  { minQty: 21, maxQty: 50, pricePerCard: 525.00, label: 'Corporate Tier' },
+  { minQty: 51, maxQty: 100, pricePerCard: 455.00, label: 'Enterprise Discount' },
+  { minQty: 101, maxQty: 9999, pricePerCard: 385.00, label: 'Mega-Bulk Wholesale' }
 ];
 
-export function calculateUnitPrice(quantity: number, materialAdder: number): number {
-  const tier = TIERED_PRICING.find(t => quantity >= t.minQty && quantity <= t.maxQty) || TIERED_PRICING[TIERED_PRICING.length - 1];
-  return tier.pricePerCard + materialAdder;
+export function getTieredPricing(technology: 'nfc' | 'qr' | 'both') {
+  const base = getTechnologyBasePrice(technology);
+  return [
+    { minQty: 1, maxQty: 5, pricePerCard: base, label: 'Standard Tier' },
+    { minQty: 6, maxQty: 20, pricePerCard: Number((base * 0.85).toFixed(2)), label: 'Professional Discount' },
+    { minQty: 21, maxQty: 50, pricePerCard: Number((base * 0.75).toFixed(2)), label: 'Corporate Tier' },
+    { minQty: 51, maxQty: 100, pricePerCard: Number((base * 0.65).toFixed(2)), label: 'Enterprise Discount' },
+    { minQty: 101, maxQty: 9999, pricePerCard: Number((base * 0.55).toFixed(2)), label: 'Mega-Bulk Wholesale' }
+  ];
+}
+
+export function calculateUnitPrice(quantity: number, materialAdder: number, technology: 'nfc' | 'qr' | 'both' = 'both'): number {
+  const base = getTechnologyBasePrice(technology);
+  const multiplier = getTierMultiplier(quantity);
+  return (base * multiplier) + materialAdder;
 }

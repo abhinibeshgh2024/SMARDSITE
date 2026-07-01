@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Wifi, QrCode, Mail, Phone, Globe, MapPin, Linkedin, Briefcase } from 'lucide-react';
+import { Wifi, QrCode, Mail, Phone, Globe, MapPin, Linkedin, Briefcase, Cpu, Crown, Star, Leaf, Shield, Sparkles, Infinity, Heart, Boxes } from 'lucide-react';
 import { CardCustomization, CardTemplate } from '../types';
 import { CARD_TEMPLATES, PREMIUM_MATERIALS } from '../data/templates';
 
@@ -26,7 +26,7 @@ const CustomSVGQrCode: React.FC<{ value: string; color: string }> = ({ value, co
     return Math.abs(hash);
   };
 
-  const seed = hashString(value || 'nexpploro@gmail.com');
+  const seed = hashString(value || 'admin@example.com');
   const size = 15; // 15x15 matrix
   const cells: boolean[][] = [];
 
@@ -75,6 +75,20 @@ const CustomSVGQrCode: React.FC<{ value: string; color: string }> = ({ value, co
       )}
     </svg>
   );
+};
+
+const getLogoIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'icon-tech': return <Cpu className="w-5 h-5 text-indigo-500" />;
+    case 'icon-crown': return <Crown className="w-5 h-5 text-amber-500" />;
+    case 'icon-star': return <Star className="w-5 h-5 text-yellow-500" fill="currentColor" />;
+    case 'icon-leaf': return <Leaf className="w-5 h-5 text-emerald-500" />;
+    case 'icon-shield': return <Shield className="w-5 h-5 text-blue-500" />;
+    case 'icon-spark': return <Sparkles className="w-5 h-5 text-purple-500" />;
+    case 'icon-heart': return <Heart className="w-5 h-5 text-red-500" fill="currentColor" />;
+    case 'icon-boxes': return <Boxes className="w-5 h-5 text-pink-500" />;
+    default: return null;
+  }
 };
 
 export const CardPreview: React.FC<CardPreviewProps> = ({ customization, className = '', isBackInitially = false }) => {
@@ -196,10 +210,28 @@ export const CardPreview: React.FC<CardPreviewProps> = ({ customization, classNa
           <div className="flex justify-between items-start z-10">
             <div>
               {customization.logoShape && customization.logoShape !== 'none' ? (
-                <div className={`w-8 h-8 sm:w-10 sm:h-10 border flex items-center justify-center font-bold text-xs sm:text-sm tracking-wider ${
+                <div className={`w-8 h-8 sm:w-10 sm:h-10 border flex items-center justify-center font-bold overflow-hidden text-xs sm:text-sm tracking-wider ${
                   customization.logoShape === 'circle' ? 'rounded-full' : 'rounded-md'
                 } ${template.id === 'tpl_minimalist' ? 'border-zinc-800 bg-zinc-50' : 'border-white/20 bg-white/5'}`}>
-                  {fields.companyName ? fields.companyName.substring(0, 2).toUpperCase() : 'SC'}
+                  {customization.logoType === 'image' ? (
+                    customization.logoUrl && customization.logoUrl.startsWith('icon-') ? (
+                      getLogoIcon(customization.logoUrl)
+                    ) : customization.logoUrl ? (
+                      <img 
+                        src={customization.logoUrl} 
+                        className="w-full h-full object-cover" 
+                        alt="Logo" 
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { 
+                          e.currentTarget.style.display = 'none';
+                        }} 
+                      />
+                    ) : (
+                      <Sparkles className="w-4 h-4 opacity-75" />
+                    )
+                  ) : (
+                    fields.companyName ? fields.companyName.substring(0, 2).toUpperCase() : 'SC'
+                  )}
                 </div>
               ) : (
                 <span className="text-xs tracking-widest uppercase opacity-70 font-semibold" id="card-company-name-preview">
@@ -317,7 +349,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({ customization, classNa
             {(technology === 'qr' || technology === 'both') ? (
               <div className="flex flex-col items-center justify-center space-y-1.5 p-1.5 rounded-lg bg-white shadow-md border border-zinc-100" id="card-qr-container">
                 <CustomSVGQrCode 
-                  value={customization.qrValue || `https://wa.me/9142543191?text=Hi%20there,%20I'd%20like%20to%20connect%20with%20you.`} 
+                  value={customization.qrValue || `https://example.com/connect?name=${encodeURIComponent(fields.name || 'cardholder')}`} 
                   color="#171717"
                 />
                 <span className="text-[8px] text-zinc-600 font-mono tracking-widest uppercase">Scan Connect</span>

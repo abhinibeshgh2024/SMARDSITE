@@ -94,7 +94,7 @@ export function OfflineAssistant({
           // Dynamic price synthesis based on active customized material
           const matId = currentCustomization?.material || 'matte_black';
           const activeMat = PREMIUM_MATERIALS.find(m => m.id === matId) || PREMIUM_MATERIALS[0];
-          const calculatedUnit = calculateUnitPrice(estimatedQty, activeMat.costAdder);
+          const calculatedUnit = calculateUnitPrice(estimatedQty, activeMat.costAdder, currentCustomization?.technology);
           const totalEstimated = calculatedUnit * estimatedQty;
 
           assistantText = `📊 **Live Offline Quote Generation**\n\nI synthesized an immediate custom invoice spec for you:\n\n- **Requested Quantity**: ${estimatedQty} cards\n- **Selected Material**: ${activeMat.name}\n- **Calculated Unit Price**: ₹${calculatedUnit.toFixed(2)}\n- **Subtotal Price**: ₹${totalEstimated.toLocaleString('en-IN', { minimumFractionDigits: 2 })}\n\n*This qualifies for our secure dispatch framework!* Would you like me to automatically set this quantity in your designer right now?`;

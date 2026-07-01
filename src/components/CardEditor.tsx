@@ -7,7 +7,8 @@ import React from 'react';
 import { 
   User, Briefcase, Mail, Phone, Globe, MapPin, 
   Linkedin, Instagram, Twitter, ShieldAlert, Cpu, 
-  Palette, Layers, Check, Settings
+  Palette, Layers, Check, Settings, Type, Image,
+  Crown, Star, Leaf, Shield, Sparkles, Heart, Boxes
 } from 'lucide-react';
 import { CardCustomization, CardMaterial, CardTechnology, CustomFields } from '../types';
 import { CARD_TEMPLATES, PREMIUM_MATERIALS } from '../data/templates';
@@ -143,10 +144,17 @@ export const CardEditor: React.FC<CardEditorProps> = ({ customization, onChange,
                 id={`btn-tech-${tech}`}
               >
                 <span className="text-xs font-bold capitalize mb-1">{tech === 'both' ? 'NFC + QR' : tech.toUpperCase()}</span>
-                <span className="text-[9px] text-slate-500 leading-tight">
+                <span className="text-[9px] text-slate-500 leading-tight mb-2">
                   {tech === 'nfc' && 'Contactless Tap'}
                   {tech === 'qr' && 'Scan Camera'}
                   {tech === 'both' && 'Double Action'}
+                </span>
+                <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                  isSelected ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'
+                }`}>
+                  {tech === 'qr' && '₹90.00'}
+                  {tech === 'nfc' && '₹320.00'}
+                  {tech === 'both' && '₹700.00'}
                 </span>
               </button>
             );
@@ -242,27 +250,127 @@ export const CardEditor: React.FC<CardEditorProps> = ({ customization, onChange,
           </div>
 
           {/* Logo Option */}
-          <div className="space-y-1.5 p-3 bg-slate-50 rounded-xl border border-slate-100">
-            <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-              Logo Shape Representation
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {(['none', 'circle', 'square'] as ('none' | 'circle' | 'square')[]).map((shape) => (
-                <button
-                  key={shape}
-                  type="button"
-                  onClick={() => onChange({ ...customization, logoShape: shape })}
-                  className={`py-1.5 px-2 text-[10px] font-semibold uppercase rounded border transition-all ${
-                    customization.logoShape === shape 
-                      ? 'border-blue-600 bg-blue-100/40 text-blue-700' 
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                  }`}
-                  id={`btn-logoshape-${shape}`}
-                >
-                  {shape === 'none' ? 'No Logo' : `${shape}`}
-                </button>
-              ))}
+          <div className="space-y-4 p-4 bg-slate-50 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                <Settings className="w-3.5 h-3.5 text-slate-500" /> Card Logo Shape Frame
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {(['none', 'circle', 'square'] as ('none' | 'circle' | 'square')[]).map((shape) => (
+                  <button
+                    key={shape}
+                    type="button"
+                    onClick={() => onChange({ ...customization, logoShape: shape })}
+                    className={`py-2 px-2 text-[10px] font-bold uppercase rounded-lg border transition-all ${
+                      customization.logoShape === shape 
+                        ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm' 
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                    id={`btn-logoshape-${shape}`}
+                  >
+                    {shape === 'none' ? 'No Logo' : `${shape}`}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            {customization.logoShape && customization.logoShape !== 'none' && (
+              <div className="space-y-3 pt-2 border-t border-slate-200/60">
+                <div className="space-y-1">
+                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                    Logo Source Type
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onChange({ ...customization, logoType: 'abbreviation' })}
+                      className={`py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${
+                        customization.logoType !== 'image'
+                          ? 'bg-white border-blue-500 text-blue-700 shadow-sm'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                      id="btn-logotype-abbrev"
+                    >
+                      <Type className="w-3.5 h-3.5" />
+                      Initials / Text
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChange({ ...customization, logoType: 'image' })}
+                      className={`py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${
+                        customization.logoType === 'image'
+                          ? 'bg-white border-blue-500 text-blue-700 shadow-sm'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                      id="btn-logotype-image"
+                    >
+                      <Image className="w-3.5 h-3.5" />
+                      Custom Image/Icon
+                    </button>
+                  </div>
+                </div>
+
+                {customization.logoType === 'image' && (
+                  <div className="space-y-3">
+                    {/* Default selectable vectors */}
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                        Select Professional Brand Icon
+                      </label>
+                      <div className="grid grid-cols-4 gap-2">
+                        {[
+                          { id: 'icon-tech', icon: Cpu, label: 'Tech' },
+                          { id: 'icon-crown', icon: Crown, label: 'Premium' },
+                          { id: 'icon-star', icon: Star, label: 'Star' },
+                          { id: 'icon-leaf', icon: Leaf, label: 'Eco' },
+                          { id: 'icon-shield', icon: Shield, label: 'Security' },
+                          { id: 'icon-spark', icon: Sparkles, label: 'AI/Spark' },
+                          { id: 'icon-heart', icon: Heart, label: 'Care' },
+                          { id: 'icon-boxes', icon: Boxes, label: 'Assets' }
+                        ].map((item) => {
+                          const IconComp = item.icon;
+                          const isSelected = customization.logoUrl === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => onChange({ ...customization, logoUrl: item.id })}
+                              title={item.label}
+                              className={`p-2 rounded-lg border flex flex-col items-center justify-center transition-all ${
+                                isSelected 
+                                  ? 'bg-blue-50 border-blue-500 text-blue-600 shadow-sm' 
+                                  : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
+                              }`}
+                            >
+                              <IconComp className="w-5 h-5 mb-0.5" />
+                              <span className="text-[8px] font-medium truncate w-full text-center">{item.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Or enter custom URL */}
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                        Or enter Logo Image URL
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="e.g. https://example.com/logo.png"
+                        value={customization.logoUrl && !customization.logoUrl.startsWith('icon-') ? customization.logoUrl : ''}
+                        onChange={(e) => onChange({ ...customization, logoUrl: e.target.value })}
+                        className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-blue-500 focus:outline-none transition-all"
+                        id="input-logo-url"
+                      />
+                      <p className="text-[9px] text-slate-400">
+                        Paste any secure image URL (PNG, SVG, JPG) to use as your card's custom logo.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -389,14 +497,14 @@ export const CardEditor: React.FC<CardEditorProps> = ({ customization, onChange,
               </label>
               <input
                 type="text"
-                placeholder="https://wa.me/9142543191 or your portfolio link"
+                placeholder="https://your-portfolio-link.com or contact link"
                 value={customization.qrValue || ''}
                 onChange={(e) => onChange({ ...customization, qrValue: e.target.value })}
                 className="w-full text-xs px-3 py-2 rounded-lg border border-blue-200 bg-white focus:border-blue-500 focus:outline-none transition-all"
                 id="input-field-qrvalue"
               />
               <span className="text-[10px] text-blue-700/80 leading-snug block">
-                Leave empty to automatically link to your preloaded WhatsApp configuration (`9142543191`).
+                Leave empty to automatically link to a standard profile connector URL based on your card details.
               </span>
             </div>
           )}

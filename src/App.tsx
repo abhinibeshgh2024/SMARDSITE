@@ -17,7 +17,7 @@ import { BulkCalculator } from './components/BulkCalculator';
 import { CheckoutWizard } from './components/CheckoutWizard';
 import { AdminPortal } from './components/AdminPortal';
 import { OfflineAssistant } from './components/OfflineAssistant';
-import { calculateUnitPrice, PREMIUM_MATERIALS, TIERED_PRICING } from './data/templates';
+import { calculateUnitPrice, PREMIUM_MATERIALS, TIERED_PRICING, getTieredPricing } from './data/templates';
 
 const DEFAULT_CUSTOMIZATION: CardCustomization = {
   templateId: 'tpl_minimalist',
@@ -27,7 +27,7 @@ const DEFAULT_CUSTOMIZATION: CardCustomization = {
     name: 'Alexandra Sterling',
     profession: 'Creative Partner & Brand Lead',
     email: 'alexandra@sterlingcreative.com',
-    phone: '+91 91425 43191',
+    phone: '+91 98765 43210',
     website: 'www.sterlingcreative.com',
     address: 'Silicon Valley, California, USA',
     companyName: 'Sterling Creative Co.',
@@ -36,6 +36,7 @@ const DEFAULT_CUSTOMIZATION: CardCustomization = {
     twitter: 'twitter.com/alexandra_tech'
   },
   logoShape: 'circle',
+  logoType: 'abbreviation',
   customColor: undefined,
   qrValue: undefined
 };
@@ -48,9 +49,10 @@ export default function App() {
 
   // Active material details for summary math
   const materialObj = PREMIUM_MATERIALS.find(m => m.id === customization.material) || PREMIUM_MATERIALS[0];
-  const unitPrice = calculateUnitPrice(quantity, materialObj.costAdder);
+  const unitPrice = calculateUnitPrice(quantity, materialObj.costAdder, customization.technology);
   const subtotal = unitPrice * quantity;
-  const activeTier = TIERED_PRICING.find(t => quantity >= t.minQty && quantity <= t.maxQty) || TIERED_PRICING[TIERED_PRICING.length - 1];
+  const currentTiers = getTieredPricing(customization.technology);
+  const activeTier = currentTiers.find(t => quantity >= t.minQty && quantity <= t.maxQty) || currentTiers[currentTiers.length - 1];
 
   const handleStartCustomizing = (templateId?: string) => {
     if (templateId) {

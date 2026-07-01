@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { Percent, TrendingDown, ArrowRight, ShieldCheck, Truck, Zap, Star } from 'lucide-react';
-import { TIERED_PRICING, calculateUnitPrice, PREMIUM_MATERIALS } from '../data/templates';
+import { TIERED_PRICING, calculateUnitPrice, PREMIUM_MATERIALS, getTechnologyBasePrice, getTieredPricing } from '../data/templates';
 import { CardCustomization } from '../types';
 
 interface BulkCalculatorProps {
@@ -18,19 +18,21 @@ export const BulkCalculator: React.FC<BulkCalculatorProps> = ({ customization, o
   const [quantity, setQuantity] = useState(25);
 
   const selectedMaterial = PREMIUM_MATERIALS.find(m => m.id === customization.material) || PREMIUM_MATERIALS[0];
-  const basePrice = calculateUnitPrice(quantity, 0);
+  const basePrice = calculateUnitPrice(quantity, 0, customization.technology);
   const materialAdder = selectedMaterial.costAdder;
   const unitPrice = basePrice + materialAdder;
   const totalPrice = unitPrice * quantity;
   
-  // Calculate savings compared to buying single cards at standard tier ($25 + material)
-  const singleCardUnitPrice = TIERED_PRICING[0].pricePerCard + materialAdder;
+  // Calculate savings compared to buying single cards at standard tier (base + material)
+  const baseStandardPrice = getTechnologyBasePrice(customization.technology);
+  const singleCardUnitPrice = baseStandardPrice + materialAdder;
   const originalTotalPrice = singleCardUnitPrice * quantity;
   const savings = Math.max(0, originalTotalPrice - totalPrice);
   const savingsPercentage = Math.round((savings / originalTotalPrice) * 100) || 0;
 
   // Find active tier
-  const activeTier = TIERED_PRICING.find(t => quantity >= t.minQty && quantity <= t.maxQty) || TIERED_PRICING[TIERED_PRICING.length - 1];
+  const currentTiers = getTieredPricing(customization.technology);
+  const activeTier = currentTiers.find(t => quantity >= t.minQty && quantity <= t.maxQty) || currentTiers[currentTiers.length - 1];
 
   // Get active tier benefits
   const getTierBenefits = (qty: number) => {
@@ -89,7 +91,7 @@ export const BulkCalculator: React.FC<BulkCalculatorProps> = ({ customization, o
 
       {/* Pricing Tiers visualization */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5" id="pricing-tiers-grid">
-        {TIERED_PRICING.map((t) => {
+        {currentTiers.map((t) => {
           const isActive = quantity >= t.minQty && quantity <= t.maxQty;
           return (
             <div 

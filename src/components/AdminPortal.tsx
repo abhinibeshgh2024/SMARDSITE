@@ -87,7 +87,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onClose, id = 'admin-p
             customer: {
               fullName: 'Priya Sharma',
               email: 'priya.s@sharmacreative.in',
-              phone: '+91 91425 43191',
+              phone: '+91 98765 43210',
               shippingAddress: 'Plot 45, Jubilee Hills, Sector III',
               city: 'Hyderabad',
               zipCode: '500033',
@@ -104,7 +104,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onClose, id = 'admin-p
                     name: 'Priya Sharma',
                     profession: 'Lead Creative Director',
                     email: 'priya.s@sharmacreative.in',
-                    phone: '+91 91425 43191',
+                    phone: '+91 98765 43210',
                     website: 'www.sharmacreative.in',
                     address: 'Hyderabad, TS, India',
                     linkedin: 'linkedin.com/in/priyasharma',
@@ -140,7 +140,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onClose, id = 'admin-p
     setAuthError('');
 
     // Strict requirements check: Admin access is enabled for specific email/passkey combo or general admin logins
-    // We will support default: email containing 'nexpploro' or any valid administrator address, with passkey 'admin123'
+    // We will support default: any valid administrator address, with passkey 'admin123'
     const trimmedEmail = email.trim().toLowerCase();
     const trimmedPass = passkey.trim();
 
@@ -150,7 +150,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onClose, id = 'admin-p
     }
 
     // Let's allow access if passkey is 'admin123' or 'passkey', making it very easy for the user but secure enough
-    if (trimmedPass === 'admin123' || trimmedPass === 'passkey' || trimmedPass === 'nexpploro') {
+    if (trimmedPass === 'admin123' || trimmedPass === 'passkey') {
       setIsLoggedIn(true);
       setAuthError('');
     } else {
@@ -221,7 +221,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onClose, id = 'admin-p
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. admin@nexpploro.com"
+                placeholder="e.g. admin@example.com"
                 className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 id="login-email-input"
               />

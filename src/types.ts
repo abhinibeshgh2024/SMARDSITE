@@ -43,6 +43,7 @@ export interface CardCustomization {
   fields: CustomFields;
   logoUrl?: string;
   logoShape?: 'circle' | 'square' | 'none';
+  logoType?: 'abbreviation' | 'image';
   customColor?: string;
   qrValue?: string;
 }

@@ -274,9 +274,9 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ onStartCustomizing, on
           <span className="text-[10px] text-blue-400 font-bold uppercase tracking-widest bg-blue-950/40 px-3 py-1 rounded-full border border-blue-900/40">
             Wholesale Value
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight">Tiered Bulk Pricing structures</h2>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
-            Enjoy increasing savings for entire teams. Get custom logo printing, dedicated design leads, and free expedited shipping.
+          <h2 className="text-3xl font-extrabold tracking-tight">Flexible Technology & Bulk Pricing</h2>
+          <p className="text-xs text-slate-400 max-w-xl mx-auto">
+            Pricing scales based on active technology: **QR only starts at ₹90/unit**, **NFC only starts at ₹320/unit**, and **Dual NFC+QR starts at ₹700/unit**, with high-volume discounts automatically applied.
           </p>
         </div>
 
@@ -388,7 +388,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ onStartCustomizing, on
 
       {/* Trust guarantees footer */}
       <footer className="pt-10 border-t border-slate-200 text-center space-y-4 text-slate-400 text-xs" id="landing-footer">
-        <p>© 2026 Smart Card Studio, Inc. Formatted specification orders dispatched directly to nexpploro@gmail.com and WhatsApp 9142543191.</p>
+        <p>© 2026 Smart Card Studio, Inc. Formatted specification orders dispatched directly to the secure Admin Portal.</p>
         <p className="text-[10px] text-slate-300">All rights reserved. Smart Card Selling and custom tactile business cards designed with absolute engineering care.</p>
       </footer>
 
